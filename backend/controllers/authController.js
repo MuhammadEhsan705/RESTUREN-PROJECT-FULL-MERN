@@ -79,6 +79,21 @@ export const logoutUser =async(req,res)=>{
         return res.json({message:"internal server error",success:false})
     }
 }
+//   getuser profile
+export const getProfile=async(req,res)=>{
+    try {
+        
+         const user=await User.findById(req.user.id).select("-password");
+         if(!user){
+            return res
+            .status(404)
+            .json({message:"user not found",success:false});
+         }
+         res.json(user)
+    } catch (error) {
+        return res.json({message:"Internal server error",success:false})
+    }
+}
 
 
 // adminlogin
@@ -110,3 +125,7 @@ export const adminLogin=async(req,res)=>{
         return res.json({message:"internal server error",success:false})
     }
 }
+
+
+
+
