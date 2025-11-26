@@ -8,7 +8,7 @@ const categoryRoutes=express.Router();
 categoryRoutes.post("/add",adminOnly,upload.single("image"),addCategory);
 categoryRoutes.put("/update/:id",adminOnly,upload.single("image"),updateCategory);
 categoryRoutes.delete("/delete/:id",adminOnly,deleteCategory);
-categoryRoutes.get("/add",getAllCategories);
+categoryRoutes.get("/all",getAllCategories);
 
 
 
