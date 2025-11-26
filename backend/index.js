@@ -4,6 +4,7 @@ import cookieParser from "cookie-parser";
 import dotenv from "dotenv";
 import {connectDB} from "./config/db.js"
  import  authRoutes from "./routes/authRoutes.js"
+ import  categoryRoutes from "./routes/categoryRoutes.js"
 dotenv.config()
 
 
@@ -23,6 +24,7 @@ app.get("/",(req,res)=>{
     res.send("Hello from server")
 });
 app.use("/api/auth",authRoutes)
+app.use("/api/category",categoryRoutes)
 app.listen(PORT,()=>{
     console.log(`server is running on port ${PORT}`)
 })
