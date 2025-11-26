@@ -41,9 +41,10 @@ export const addCategory=async(req,res)=>{
 // getall category
 export const getAllCategories=async(req,res)=>{
     try {
-        const categories=awaitCategory.find().sort({createdAt:-1});
+        const categories=await Category.find().sort({createdAt:-1});
         res.status(200).json({success:true,categories});
     } catch (error) {
+        console.log(error)
         return res.json({message:"Internal server error",success:false})
         
     }
@@ -67,7 +68,7 @@ export const updateCategory=async(req,res)=>{
         category.image=result.secure_url;
     }
       if(name) category.name=name;
-      await Category.save();
+      await category.save();
       return res
       .status(200)
       .json({message:"Category updated",success:true,category});
