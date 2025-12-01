@@ -15,7 +15,6 @@ const app =express();
 // database connection 
 connectDB()
 connectCloudinary()
-menuRoutes()
 //middleware
 app.use(express.json());
 app.use(cors());
@@ -28,6 +27,7 @@ app.get("/",(req,res)=>{
 });
 app.use("/api/auth",authRoutes)
 app.use("/api/category",categoryRoutes)
+app.use("/api/menu",menuRoutes)
 app.listen(PORT,()=>{
     console.log(`server is running on port ${PORT}`)
 })
