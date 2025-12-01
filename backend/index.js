@@ -6,6 +6,7 @@ import {connectDB} from "./config/db.js"
  import  authRoutes from "./routes/authRoutes.js"
  import  categoryRoutes from "./routes/categoryRoutes.js"
  import connectCloudinary from "./config/cloudinary.js";
+ import menuRoutes from "./routes/menuRoutes.js";
 dotenv.config()
 
 
@@ -14,6 +15,7 @@ const app =express();
 // database connection 
 connectDB()
 connectCloudinary()
+menuRoutes()
 //middleware
 app.use(express.json());
 app.use(cors());

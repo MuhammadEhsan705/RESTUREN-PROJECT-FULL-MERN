@@ -1,6 +1,6 @@
 import express from "express";
 
-import { protect,adminOnly } from "../middlewares/authMiddleware.js";
+import { adminOnly } from "../middlewares/authMiddleware.js";
 import upload from "../middlewares/multer.js";
 import { addCategory, deleteCategory, getAllCategories, updateCategory } from "../controllers/categoryController.js";
 
