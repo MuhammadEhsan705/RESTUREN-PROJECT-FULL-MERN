@@ -21,7 +21,7 @@ const cartSchema = new mongoose.Schema({
         }
     ]
 
-}, { tim,estamps: true });
+}, { timestamps: true });
 
 const Cart = mongoose.model("Cart", cartSchema);
 export default Cart;

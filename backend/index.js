@@ -5,6 +5,7 @@ import dotenv from "dotenv";
 import {connectDB} from "./config/db.js"
  import  authRoutes from "./routes/authRoutes.js"
  import  categoryRoutes from "./routes/categoryRoutes.js"
+ import  cartRoute from "./routes/cartRoutes.js"
  import connectCloudinary from "./config/cloudinary.js";
  import menuRoutes from "./routes/menuRoutes.js";
 dotenv.config()
@@ -28,6 +29,7 @@ app.get("/",(req,res)=>{
 app.use("/api/auth",authRoutes)
 app.use("/api/category",categoryRoutes)
 app.use("/api/menu",menuRoutes)
+app.use("/api/cart",cartRoute)
 app.listen(PORT,()=>{
     console.log(`server is running on port ${PORT}`)
 })
