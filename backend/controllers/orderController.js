@@ -16,7 +16,7 @@ import Cart from "../models/cartModel.js"
 
         const newOrder=await Order.create({
           user:id,
-          item:cart.items.map((i)=>({
+          items:cart.items.map((i)=>({
             menuItem:i.menuItem._id,
             quantity:i.quantity
           })),

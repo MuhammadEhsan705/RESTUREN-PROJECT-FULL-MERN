@@ -31,7 +31,7 @@ const orderSchema=new mongoose.Schema({
             status:{
                 type:String,
                 enum:["Pending","Preparing","Delivered"],
-                default:"pending",
+                default:"Pending",
             },
             paymentMethod:{
                 type:String,
