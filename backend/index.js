@@ -8,6 +8,7 @@ import {connectDB} from "./config/db.js"
  import  cartRoute from "./routes/cartRoutes.js"
  import connectCloudinary from "./config/cloudinary.js";
  import menuRoutes from "./routes/menuRoutes.js";
+ import orderRoutes from "./routes/orderRoutes.js";
 dotenv.config()
 
 
@@ -19,7 +20,7 @@ connectCloudinary()
 //middleware
 app.use(express.json());
 app.use(cors());
-app.use(cookieParser())
+app.use(cookieParser());
 
 
 const PORT=process.env.PORT || 5000;
@@ -30,6 +31,7 @@ app.use("/api/auth",authRoutes)
 app.use("/api/category",categoryRoutes)
 app.use("/api/menu",menuRoutes)
 app.use("/api/cart",cartRoute)
+app.use("/api/order",orderRoutes)
 app.listen(PORT,()=>{
     console.log(`server is running on port ${PORT}`)
 })
