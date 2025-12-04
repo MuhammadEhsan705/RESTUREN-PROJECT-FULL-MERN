@@ -1,7 +1,7 @@
 import Order from "../models/orderModel.js"
 import Cart from "../models/cartModel.js"
 
-  export const placeOrder=async(res,req)=>{
+  export const placeOrder=async(req,res)=>{
     try {
         const {id}=req.user;
         const{address}=req.body;
@@ -19,7 +19,10 @@ import Cart from "../models/cartModel.js"
           item:cart.items.map((i)=>({
             menuItem:i.menuItem._id,
             quantity:i.quantity
-          }))
+          })),
+          totalAmount,
+          address
+
         })
 
 
@@ -78,7 +81,7 @@ import Cart from "../models/cartModel.js"
 
       order.status=status;
       await order.save();
-      res.json({message:"order status updated",success:true})
+       return res.json({message:"order status updated",success:true})
       
     } catch (error) {
       console.log(error)
