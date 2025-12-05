@@ -1,4 +1,4 @@
-import Booking from "../models/bookingModel";
+import Booking from "../models/bookingModel.js";
 
 
 export const creatBooking=async(req,res)=>{

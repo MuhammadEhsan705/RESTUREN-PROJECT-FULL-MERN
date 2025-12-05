@@ -34,6 +34,7 @@ app.use("/api/menu",menuRoutes)
 app.use("/api/cart",cartRoute)
 app.use("/api/order",orderRoutes)
 app.use("/api/booking",bookingRoutes)
+
 app.listen(PORT,()=>{
     console.log(`server is running on port ${PORT}`)
 })
