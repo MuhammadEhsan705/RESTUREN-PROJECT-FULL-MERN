@@ -16,7 +16,7 @@ const App = () => {
   const adminPath=useLocation().pathname.includes("admin")
   return (
     <div>
-      {!admin && <Navbar/>}
+      {!adminPath && <Navbar/>}
       <Routes>
         
         <Route path="/" element={<Home />}/>
