@@ -14,17 +14,17 @@ const App = () => {
   return (
     <div>
       <Routes>
-        <Route path="/" element={<Home/>}/>
-        <Route path="/menu" element={<Menu/>}/>
-        <Route path="/menu-details/:id" element={<MenuDetails/>}/>
-        <Route path="/about" element={<About/>}/>
-        <Route path="/cart" element={<Cart/>}/>
-        <Route path="/checkout" element={<Checkout/>}/>
-        <Route path="/book-table" element={<BookTable/>}/>
-        <Route path="/my-bookings" element={<MyBookings/>}/>
-        <Route path="/my-orders" element={<MyOrders/>}/>
-        <Route path="/login" element={<Login/>}/>
-        <Route path="/signup" element={<Signup/>}/>
+        <Route path="/" element={<Home />}/>
+        <Route path="/menu" element={<Menu />}/>
+        <Route path="/menu-details/:id" element={<MenuDetails />}/>
+        <Route path="/about" element={<About />}/>
+        <Route path="/cart" element={<Cart />}/>
+        <Route path="/checkout" element={<Checkout />}/>
+        <Route path="/book-table" element={<BookTable />}/>
+        <Route path="/my-bookings" element={<MyBookings />}/>
+        <Route path="/my-orders" element={<MyOrders />}/>
+        <Route path="/login" element={<Login />}/>
+        <Route path="/signup" element={<Signup />}/>
       </Routes>
     </div>
   );
