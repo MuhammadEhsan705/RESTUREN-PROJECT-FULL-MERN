@@ -3,21 +3,37 @@ import { useState } from "react"
 import { Link } from "react-router-dom"
 import { LockIcon, MailIcon, User2Icon} from "lucide-react"
 import {toast} from "react-hot-toast"
+import axios from 'axios';
+import { useContext } from 'react';
+import { AppContext } from '../context/AppContext';
 
 const Login = () => {
   
-
+  const { navigate,axios,loading,setLoading}=useContext(AppContext);
   const [formData, setFormData] = useState({
       
       email: '',
       password: ''
   })
 
-  const handleSubmit = (e) => {
+  const handleSubmit =  async (e) => {
       e.preventDefault()
-      toast.success("Login Successfully");
-      console.log(formData);
-
+      try {
+        setLoading(true);
+        const {data}=await axios.post("/api/auth/login",formData);
+        if(data.success){
+          setUser(true);
+          toast.success(data.message)
+            navigate("/")
+        }else{
+          toast.error(data.message);
+        }
+      } catch (error) {
+        toast.error(error.response.data.message);
+        
+      }finally{
+        setLoading(false);
+       }
   };
  
   const handleChange = (e) => {
@@ -55,7 +71,7 @@ const Login = () => {
           
 
           <button type="submit" className="mt-2 w-full h-11 rounded-full text-white bg-orange-500 cursor-pointer hover:bg-indigo-500 transition " >
-              Login
+              {loading ? "loading...":"Login"}
           </button>
        <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-3 mb-11">
         Don't have an account?

@@ -5,7 +5,7 @@ import {toast} from "react-hot-toast"
 import { AppContext } from "../context/AppContext"
 
 const Signup = () => {
-   const {axios,loading,setLoading}=useContext(AppContext);
+   const { navigate,axios,loading,setLoading,setUser}=useContext(AppContext);
 
   const [formData, setFormData] = useState({
       name: '',
@@ -19,7 +19,9 @@ const Signup = () => {
       setLoading(true);
     const {data} =await axios.post("/api/auth/register",formData);
     if(data.success){
+      
       toast.success(data.message);
+      navigate("/login")
     }else{
       toast.error(data.message);
     }
