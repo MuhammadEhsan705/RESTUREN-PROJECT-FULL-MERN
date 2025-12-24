@@ -1,10 +1,11 @@
- import { useState } from "react"
+ import { useContext, useState } from "react"
 import { Link } from "react-router-dom"
 import { LockIcon, MailIcon, User2Icon} from "lucide-react"
 import {toast} from "react-hot-toast"
+import { AppContext } from "../context/AppContext"
 
 const Signup = () => {
-  
+   const {axios,loading,setLoading}=useContext(AppContext);
 
   const [formData, setFormData] = useState({
       name: '',
@@ -12,13 +13,27 @@ const Signup = () => {
       password: ''
   })
 
-  const handleSubmit = (e) => {
-      e.preventDefault()
-      toast.success("Registered Successfully");
-      console.log(formData);
+  const handleSubmit = async (e) => {
+      e.preventDefault();
+   try {
+      setLoading(true);
+    const {data} =await axios.post("/api/auth/register",formData);
+    if(data.success){
+      toast.success(data.message);
+    }else{
+      toast.error(data.message);
+    }
+       
+   } catch (error) {
+    toast.error(error.response.data.message);
+    
+   }
+   finally{
+    setLoading(false);
+   }
 
   };
-
+ 
   const handleChange = (e) => {
       const { name, value } = e.target
       setFormData(prev => ({ ...prev, [name]: value }))
@@ -57,7 +72,7 @@ const Signup = () => {
           
 
           <button type="submit" className="mt-2 w-full h-11 rounded-full text-white bg-orange-500 cursor-pointer hover:bg-indigo-500 transition " >
-              Creat Account
+              {loading ? "Loading...":"Register"}
           </button>
        <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-3 mb-11">
         Already have an account?
