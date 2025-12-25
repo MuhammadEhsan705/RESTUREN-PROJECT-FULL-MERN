@@ -9,7 +9,7 @@ authRoutes.post("/login",loginuser)
 authRoutes.post("/admin/login",adminLogin)
 authRoutes.post("/logout",logoutUser)
 authRoutes.get("/profile",protect,getProfile)
-// authRoutes.get("/is-auth",protect,isAuth);
+authRoutes.get("/is-auth",protect,isAuth);
 
 
 export default authRoutes
