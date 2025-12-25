@@ -4,9 +4,21 @@ import { Link } from 'react-router-dom';
 import { Calendar, LogOut, Package, ShoppingCart, UserCircle } from "lucide-react"
 
 const Navbar = () => {
-    const { navigate, user, setUser } = useContext(AppContext);
+    const { navigate, user, setUser,axios } = useContext(AppContext);
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const [isProfileOpen, setIsProfileOpen] = useState(false)
+    const logout=async()=>{
+        try {
+           const{data}=await axios.get("/api/auth/logout");
+           if(data.success){
+            setUser(null);
+            toast.success(data.message);
+            navigate("/");
+           }
+        } catch (error) {
+            console.log(error);
+        }
+    };
     return (
         <nav className='bg-cyan-50 shadow-md sticky top-0 z-50 py-3'>
             <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
@@ -46,7 +58,7 @@ const Navbar = () => {
                                                         My Bookings</Link>
                                                     <Link to={"/my-orders"} className='flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100 transition-colors'><Package size={18} className='mr-3' />
                                                         My Order</Link>
-                                                    <button className='flex text-center w-full px-4 py-2 text-red-600 hover:bg-red-50 transition-colors'><LogOut size={18} className='mr-3' />
+                                                    <button onClick={logout} className='flex text-center w-full px-4 py-2 text-red-600 hover:bg-red-50 transition-colors'><LogOut size={18} className='mr-3' />
                                                         Logout</button>
                                                 </div>
                                             )
@@ -83,7 +95,7 @@ const Navbar = () => {
                                                             My Bookings</Link>
                                                         <Link to={"/my-orders"} className='flex items-center px-4 py-2 text-gray-700 hover:bg-gray-100 transition-colors'><Package size={18} className='mr-3' />
                                                             My Order</Link>
-                                                        <button className='flex text-center w-full px-4 py-2 text-red-600 hover:bg-red-50 transition-colors'><LogOut size={18} className='mr-3' />
+                                                        <button onClick={logout} className='flex text-center w-full px-4 py-2 text-red-600 hover:bg-red-50 transition-colors'><LogOut size={18} className='mr-3' />
                                                             Logout</button>
                                                     </div>
                                                 )
