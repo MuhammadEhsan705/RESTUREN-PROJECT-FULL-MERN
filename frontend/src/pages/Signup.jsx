@@ -74,7 +74,7 @@ const Signup = () => {
           
 
           <button type="submit" className="mt-2 w-full h-11 rounded-full text-white bg-orange-500 cursor-pointer hover:bg-indigo-500 transition " >
-              {loading ? "Loading...":"Register"}
+              {Loading ? "Loading...":"Register"}
           </button>
        <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-3 mb-11">
         Already have an account?
