@@ -21,7 +21,7 @@ const Login = () => {
       const { data } = await axios.post("/api/auth/login", formData);
 
       if (data.success) {
-        // 🔥 SET REAL USER OBJECT
+       
         setUser(data.user);
 
         toast.success(data.message);

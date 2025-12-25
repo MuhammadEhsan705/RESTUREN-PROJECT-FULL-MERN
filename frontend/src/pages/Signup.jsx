@@ -3,10 +3,10 @@ import { Link } from "react-router-dom";
 import { LockIcon, MailIcon, User2Icon } from "lucide-react";
 import { toast } from "react-hot-toast";
 import { AppContext } from "../context/AppContext";
-import axios from "axios";
+
 
 const Signup = () => {
-  const { navigate,  Loading, setLoading } = useContext(AppContext);
+  const { navigate,  Loading, setLoading,axios } = useContext(AppContext);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -18,11 +18,11 @@ const Signup = () => {
     e.preventDefault();
     try {
       setLoading(true);
-      const { data } = await axios.post("/api/auth/register", formData); // lowercase
+      const { data } = await axios.post("/api/auth/register", formData);
 
       if (data.success) {
         toast.success(data.message);
-        navigate("/login"); // redirect after success
+        navigate("/login"); 
       } else {
         toast.error(data.message);
       }
