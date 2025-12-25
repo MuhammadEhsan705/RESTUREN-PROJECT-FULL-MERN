@@ -1,5 +1,5 @@
 
-import { createContext, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 import {useNavigate} from "react-router-dom"
 import axios from "axios";
 axios.defaults.baseURL="http://localhost:5000"
@@ -11,6 +11,19 @@ const AppContextProvider=({children})=>{
     const navigate=useNavigate();
     const [Loading,setLoading]=useState(false)
     const [user,setUser]=useState(null);
+    const isAuth=async()=>{
+        try {
+          const{data}=await axios.get("/api/auth/is-auth"); 
+          if(data.success){
+            setUser(data.user);
+          }
+        } catch (error) {
+            console.log(error);
+        }
+    };
+    useEffect(()=>{
+        isAuth();
+    },[]);
     const value={navigate,Loading,setLoading,user ,setUser,axios};
     return(
         <AppContext.Provider value={value} >

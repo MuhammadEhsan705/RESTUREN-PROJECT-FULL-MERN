@@ -9,7 +9,7 @@ import { AppContext } from '../context/AppContext';
 
 const Login = () => {
   
-  const { navigate,axios,loading,setLoading}=useContext(AppContext);
+  const { navigate,axios,loading,setLoading,setUser}=useContext(AppContext);
   const [formData, setFormData] = useState({
       
       email: '',
@@ -23,6 +23,7 @@ const Login = () => {
         const {data}=await axios.post("/api/auth/login",formData);
         if(data.success){
           setUser(true);
+          localStorage.setItem("user",true);
           toast.success(data.message)
             navigate("/")
         }else{

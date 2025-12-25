@@ -127,5 +127,16 @@ export const adminLogin=async(req,res)=>{
 }
 
 
+// prvent from login
+export const isAuth=async(req,res)=>{
+    try {
+        const{id}=req.user;
+        const user=await User.findById(id).select("-passsword");
+        res.json({ success:true,user});
+    } catch (error) {
+        return res.json({message:"internal server error",success:false})
+    }
+}
+
 
 
