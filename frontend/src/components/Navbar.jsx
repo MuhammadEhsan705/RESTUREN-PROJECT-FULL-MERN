@@ -9,7 +9,7 @@ const Navbar = () => {
     const [isProfileOpen, setIsProfileOpen] = useState(false)
     const logout=async()=>{
         try {
-           const{data}=await axios.get("/api/auth/logout");
+           const{data}=await axios.post("/api/auth/logout");
            if(data.success){
             setUser(null);
             toast.success(data.message);
