@@ -13,6 +13,7 @@ import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Navbar from './components/Navbar';
 import { Toaster } from 'react-hot-toast';
+import Footer from './components/Footer';
 const App = () => {
   const adminPath=useLocation().pathname.includes("admin")
   return (
@@ -33,6 +34,7 @@ const App = () => {
         <Route path="/login" element={<Login />}/>
         <Route path="/signup" element={<Signup />}/>
       </Routes>
+      {!adminPath && <Footer/>}
     </div>
   );
 }
