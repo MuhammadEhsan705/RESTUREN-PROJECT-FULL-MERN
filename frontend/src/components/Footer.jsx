@@ -2,7 +2,7 @@ import React from 'react';
 
 function Footer() {
   return (
-   <>
+   <div className='py-16'>
 
 <footer class="flex flex-wrap justify-center lg:justify-between overflow-hidden gap-10 md:gap-20 py-16 px-6 md:px-16 lg:px-24 xl:px-32 text-[13px] text-gray-500 bg-black">
     <div class="flex flex-wrap items-start gap-10 md:gap-[60px] xl:gap-[140px]">
@@ -80,7 +80,7 @@ function Footer() {
         <p class="mt-3 text-center">© 2025 <a href="https://prebuiltui.com">PrebuiltUI</a></p>
     </div>
 </footer>
-</>
+</div>
   );
 }
 
