@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import {Routes,Route, useLocation} from "react-router-dom"
 import Home from './pages/Home';
 import Menu from './pages/Menu';
@@ -14,8 +14,18 @@ import Signup from './pages/Signup';
 import Navbar from './components/Navbar';
 import { Toaster } from 'react-hot-toast';
 import Footer from './components/Footer';
+import AdminLayout from './pages/admin/AdminLayout';
+import { AppContext } from './context/AppContext';
+import Dashboard from './pages/admin/Dashboard';
+import AdminLogin from './pages/admin/AdminLogin';
+import AddCategory from './pages/admin/AddCategory';
+import Categories from './pages/admin/Categories';
+import Menus from './pages/admin/Menus';
+import Orders from './pages/admin/Orders';
+import Booking from './pages/admin/Booking';
 const App = () => {
-  const adminPath=useLocation().pathname.includes("admin")
+  const adminPath=useLocation().pathname.includes("admin");
+  const {admin}=useContext(AppContext)
   return (
     <div>
       <Toaster/>
@@ -33,6 +43,17 @@ const App = () => {
         <Route path="/my-orders" element={<MyOrders />}/>
         <Route path="/login" element={<Login />}/>
         <Route path="/signup" element={<Signup />}/>
+        {/* admin routes */}
+        <Route path='/admin' element={admin ?<AdminLayout />:<AdminLogin/>}>
+        <Route index element={admin ? <Dashboard/>:<AdminLogin/>}/>
+        <Route path="add-category" element={admin ? <AddCategory/>:<AdminLogin/>}/>
+        <Route path="add-menu" element={admin ? <AddMenu/>:<AdminLogin/>}/>
+        <Route path="categories" element={admin ? <Categories/>:<AdminLogin/>}/>
+        <Route path="menue" element={admin ? <Menus/>:<AdminLogin/>}/>
+        <Route path="order" element={admin ? <Orders/>:<AdminLogin/>}/>
+        <Route path="bookings" element={admin ? <Booking/>:<AdminLogin/>}/>
+
+        </Route>
       </Routes>
       {!adminPath && <Footer/>}
     </div>

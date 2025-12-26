@@ -11,6 +11,7 @@ const AppContextProvider = ({ children }) => {
   const navigate = useNavigate();
   const [Loading, setLoading] = useState(false); // default false
   const [user, setUser] = useState(null);
+  const[admin,setAdmin]=useState(null);
   const isAuth=async()=>{
     try {
          const {data}=await axios.get("/api/auth/is-auth");
@@ -25,7 +26,7 @@ const AppContextProvider = ({ children }) => {
     isAuth();
   },[])
 
-  const value = { navigate, Loading, setLoading, user, setUser, axios };
+  const value = { navigate, Loading, setLoading, user, setUser, axios ,admin,setAdmin};
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };
