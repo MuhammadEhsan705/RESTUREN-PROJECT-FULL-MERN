@@ -23,6 +23,8 @@ import Categories from './pages/admin/Categories';
 import Menus from './pages/admin/Menus';
 import Orders from './pages/admin/Orders';
 import Booking from './pages/admin/Booking';
+import AddMenu from './pages/admin/AddMenu';
+
 const App = () => {
   const adminPath=useLocation().pathname.includes("admin");
   const {admin}=useContext(AppContext)

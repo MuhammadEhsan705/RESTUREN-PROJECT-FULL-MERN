@@ -21,6 +21,7 @@ const AdminLogin = () => {
       const { data } = await axios.post("/api/auth/admin/login", formData);
 
       if (data.success) {
+        localStorage.setItem("admin",JSON.stringify(data.admin));
        
         setAdmin(true);
 
