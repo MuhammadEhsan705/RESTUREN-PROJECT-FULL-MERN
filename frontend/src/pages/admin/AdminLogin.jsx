@@ -25,7 +25,7 @@ const AdminLogin = () => {
         setAdmin(true);
 
         toast.success(data.message);
-        navigate("/");
+        navigate("/admin");
       } else {
         toast.error(data.message);
       }
