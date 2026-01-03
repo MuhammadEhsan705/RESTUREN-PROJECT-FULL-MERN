@@ -119,7 +119,9 @@ export const adminLogin=async(req,res)=>{
             sameSite:"strict",
             maxAge:24*60*60*1000
         });
-        return res.json({message:"Admin logged in successfully",success:true})
+        return res.json({ admin:{
+            admin:adminEmail
+        },message:"Admin logged in successfully",success:true})
     } catch (error) {
         console.log(error.message);
         return res.json({message:"internal server error",success:false})
@@ -137,6 +139,8 @@ export const isAuth=async(req,res)=>{
         return res.json({message:"internal server error",success:false})
     }
 }
+//  preven from adminlogin 
+
 
 
 
