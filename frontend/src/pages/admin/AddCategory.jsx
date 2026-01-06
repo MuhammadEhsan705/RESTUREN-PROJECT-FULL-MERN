@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useContext } from 'react';
 import { AppContext } from '../../context/AppContext';
 import {Upload} from "lucide-react";
+import { toast } from "react-hot-toast";
 
 const AddCategory = () => {
   const {axios,navigate, loading ,setLoading}=useContext(AppContext)
