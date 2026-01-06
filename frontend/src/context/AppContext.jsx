@@ -16,7 +16,7 @@ const AppContextProvider = ({ children }) => {
 
   const fetchCategories=async()=>{
     try {
-      const {data}=await axios.get("/api/categories/all");
+      const {data}=await axios.get("/api/category/all");
       if(data.success){
         setCategories(data.categories);
       }else{
