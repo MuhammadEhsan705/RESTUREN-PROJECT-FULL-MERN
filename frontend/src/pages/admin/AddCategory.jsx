@@ -29,7 +29,7 @@ const AddCategory = () => {
     try {
       setLoading(true);
       const {data}=await axios.post ("/api/category/add",formdata,{
-        header:{
+        headers:{
           "Content-Type":"multipart/form-data"
         }
         

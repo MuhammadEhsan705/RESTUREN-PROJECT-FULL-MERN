@@ -12,6 +12,20 @@ const AppContextProvider = ({ children }) => {
   const [Loading, setLoading] = useState(false); // default false
   const [user, setUser] = useState(null);
   const[admin,setAdmin]=useState(null);
+  const[categories,setCategories]=useState([]);
+
+  const fetchCategories=async()=>{
+    try {
+      const {data}=await axios.get("/api/categories/all");
+      if(data.success){
+        setCategories(data.categories);
+      }else{
+        logconsole.log("failed to fetch categories");
+      }
+    } catch (error) {
+      console.log("Error fetching categories:",error);
+    }
+  }
   const isAuth=async()=>{
     try {
          const {data}=await axios.get("/api/auth/is-auth");
@@ -24,9 +38,10 @@ const AppContextProvider = ({ children }) => {
   }
   useEffect(()=>{
     isAuth();
+    fetchCategories();
   },[])
 
-  const value = { navigate, Loading, setLoading, user, setUser, axios ,admin,setAdmin};
+  const value = { navigate, Loading, setLoading, user, setUser, axios ,admin,setAdmin,categories,fetchCategories};
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };
