@@ -31,7 +31,7 @@ const AddMenu = () => {
       e.preventDefault();
       try {
         setLoading(true);
-        const {data}=await axios.post ("/api/menu/add",formData,{
+        const {data}=await axios.post ("/api/menu/add",formdata,{
           headers:{
             "Content-Type":"multipart/form-data"
           }
@@ -57,26 +57,26 @@ const AddMenu = () => {
           <label className='block text-sm font-medium text-gray-700 mb-2'>
             Menu price *
           </label>
-          <input  className='w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none  focus:border-transparent' type='text' name="name" value={formData.name} onChange={handlechange} required  placeholder='Enter Menu name'/>
+          <input  className='w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none  focus:border-transparent' type='text' name="name" value={formdata.name} onChange={handlechange} required  placeholder='Enter Menu name'/>
         </div>
         <div>
           <label className='block text-sm font-medium text-gray-700 mb-2'>
             price Name *
           </label>
-          <input  className='w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none  focus:border-transparent' type='number' name="price" value={formData.price} onChange={handlechange} required  placeholder='Enter Menu  price'/>
+          <input  className='w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none  focus:border-transparent' type='number' name="price" value={formdata.price} onChange={handlechange} required  placeholder='Enter Menu  price'/>
         </div>
         <div>
           <label className='block text-sm font-medium text-gray-700 mb-2'>
             Menu Description*
           </label>
-          <input  className='w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none  focus:border-transparent' type='text' name="description" value={formData.description} onChange={handlechange} required  placeholder='Enter Menu description'/>
+          <input  className='w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none  focus:border-transparent' type='text' name="description" value={formdata.description} onChange={handlechange} required  placeholder='Enter Menu description'/>
         </div>
         <div>
           <label className='block text-sm font-medium text-gray-700 mb-2'>
             Select Category
           </label>
           
-          <select className='w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none  focus:border-transparent' name="category" value={formData.category} onChange={handlechange}>
+          <select className='w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none  focus:border-transparent' name="category" value={formdata.category} onChange={handlechange}>
             <option value="">Select a category</option>
             {categories.map((item)=>(
               <option key={item._id} value={item._id}>
