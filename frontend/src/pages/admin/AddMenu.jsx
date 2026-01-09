@@ -5,32 +5,33 @@ import { Upload } from 'lucide-react';
 
 const AddMenu = () => {
   const{axios,navigate, loading, setLoading,categories}=useContext(AppContext);
-  const [file,setFile]=useState(null);
-  const[preview,setpreview]=useState(null);
-  const[formData,setFormData]=useState({name:"",price: "",description:"",
+ ;
+    const[file ,setFile]=useState(null);
+    const[ preview,setpreview]=useState(null);
+  const[formdata ,setformdata]=useState({name:"",price: "",description:"",
     category:"",
     image:null});
 
 
     const handlechange=(e)=>{
-      setFormData({...formData,[e.target.name]:e.target.value});
+      setformdata({...formdata,[e.target.name]:e.target.value});
     }
-
     const handlefilechange=(e)=>{
       const selectedfile=e.target.files[0];
       if(selectedfile){
         setFile(selectedfile);
       }
-      setFormData({...formData,image:selectedfile});
+      setformdata({...formdata, image: selectedfile});
       if(selectedfile){
         setpreview(URL.createObjectURL(selectedfile));
       }
-    }
+    };
+  
     const handlesubmit=async(e)=>{
       e.preventDefault();
       try {
         setLoading(true);
-        const {data}=await axios.post ("/api/category/add",formdata,{
+        const {data}=await axios.post ("/api/menu/add",formData,{
           headers:{
             "Content-Type":"multipart/form-data"
           }
