@@ -39,7 +39,7 @@ const AddMenu = () => {
         })
         if(data.success){
           toast.success(data.message);
-          navigate("/admin/menus");
+          navigate("/admin/Menus");
         }else{toast.error(data.message)}
       } catch (error) {
         toast.error( error.response.data.message ||"Something went wrong");
