@@ -27,7 +27,7 @@ const AddMenu = () => {
       }
     };
   
-    const handlesubmit=async(e)=>{
+    const handlesubmit=async (e)=>{
       e.preventDefault();
       try {
         setLoading(true);
@@ -39,7 +39,7 @@ const AddMenu = () => {
         })
         if(data.success){
           toast.success(data.message);
-          navigate("/admin/categories")
+          navigate("/admin/menus");
         }else{toast.error(data.message)}
       } catch (error) {
         toast.error( error.response.data.message ||"Something went wrong");
@@ -111,7 +111,7 @@ const AddMenu = () => {
     </span>
   </label>
 </div>
-{preview && <img src={preview}  alt='preview' className='w-22'/>}
+{preview && <img src={preview}  alt='preview' className='w-20'/>}
         <button className='bg-orange-500 text-white px-8 py-3 cursor-pointer'>
           {loading ? "adding..":"add menu"}
 
