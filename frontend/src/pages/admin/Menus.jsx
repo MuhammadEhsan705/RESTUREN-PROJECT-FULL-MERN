@@ -11,6 +11,7 @@ const Menus = () => {
        const {data}=await axios.delete(`/api/category/delete/${id}`);
        if(data.success){
         toast.success(data.message);
+        fetchmenus();
         
        }else{
         toast.error(data.message);
@@ -23,7 +24,7 @@ const Menus = () => {
     <div className='py-4'>
       <h1 className='text-3xl font-bold mb-3'>All Menus</h1>
       <div className='border border-gray-400 max-w-5xl mx-auto p-3'>
-        <div className='grid grid-cols-3 font-semibold text-gray-700'>
+        <div className='grid grid-cols-5 font-semibold text-gray-700'>
           <div>image</div>
           <div>Name</div>
           <div>Category</div>
@@ -44,6 +45,7 @@ const Menus = () => {
                  <p>{item.category.name}</p>
                  <p>{item.price}</p>
                  <p>{item.description}</p>
+                 
                  <p  onClick={()=>deletecategory(item._id)} className='text-red-600 cursor-pointer hover:underline' >
                   <CircleX/>
                  </p>

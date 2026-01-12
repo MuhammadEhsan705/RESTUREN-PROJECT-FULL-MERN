@@ -31,7 +31,7 @@ const AppContextProvider = ({ children }) => {
     try {
       const {data}=await axios.get("/api/menu/all");
       if(data.success){
-        setMenuse(data.menuse);
+        setMenuse(data.menuItems);
       }else{
         logconsole.log("Error fetch Menuse")
       }
