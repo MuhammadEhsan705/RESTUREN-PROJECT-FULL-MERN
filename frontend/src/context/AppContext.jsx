@@ -13,6 +13,7 @@ const AppContextProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const[admin,setAdmin]=useState(null);
   const[categories,setCategories]=useState([]);
+  const[menuse,setMenuse]=useState([]);
 
   const fetchCategories=async()=>{
     try {
@@ -24,6 +25,19 @@ const AppContextProvider = ({ children }) => {
       }
     } catch (error) {
       console.log("Error fetching categories:",error);
+    }
+  }
+  const fetchmenus=async()=>{
+    try {
+      const {data}=await axios.get("/api/menu/all");
+      if(data.success){
+        setMenuse(data.menuse);
+      }else{
+        logconsole.log("Error fetch Menuse")
+      }
+    } catch (error) {
+      console.log("Error fetching Menues:",error);
+      
     }
   }
   const isAuth=async()=>{
@@ -41,7 +55,7 @@ const AppContextProvider = ({ children }) => {
     fetchCategories();
   },[])
 
-  const value = { navigate, Loading, setLoading, user, setUser, axios ,admin,setAdmin,categories,fetchCategories};
+  const value = { navigate, Loading, setLoading, user, setUser, axios ,admin,setAdmin,categories,fetchCategories, menuse ,fetchmenus};
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };
