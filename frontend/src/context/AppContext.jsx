@@ -53,6 +53,7 @@ const AppContextProvider = ({ children }) => {
   useEffect(()=>{
     isAuth();
     fetchCategories();
+    fetchmenus();
   },[])
 
   const value = { navigate, Loading, setLoading, user, setUser, axios ,admin,setAdmin,categories,fetchCategories, menuse ,fetchmenus};

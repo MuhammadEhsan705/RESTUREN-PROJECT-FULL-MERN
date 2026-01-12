@@ -8,7 +8,7 @@ const Menus = () => {
   const { axios,menuse ,fetchmenus}=useContext(AppContext);
   const deletecategory =async(id)=>{
     try {
-       const {data}=await axios.delete(`/api/category/delete/${id}`);
+       const {data}=await axios.delete(`/api/menu/delete/${id}`);
        if(data.success){
         toast.success(data.message);
         fetchmenus();
@@ -37,14 +37,14 @@ const Menus = () => {
           {
             menuse.map((item)=>(
               <div key={item._id}>
-                <div className='grid grid-cols-3 font-semibold text-gray-700'>
+                <div className='grid grid-cols-5 font-semibold text-gray-700'>
                  <div className='flex item-center gap-2 max-w-md'>
                   <img src={item.image}alt="" className='w-24 h-24'/>
                  </div>
                  <p>{item.name}</p>
                  <p>{item.category.name}</p>
                  <p>{item.price}</p>
-                 <p>{item.description}</p>
+               
                  
                  <p  onClick={()=>deletecategory(item._id)} className='text-red-600 cursor-pointer hover:underline' >
                   <CircleX/>
