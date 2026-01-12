@@ -129,7 +129,7 @@ export const adminLogin=async(req,res)=>{
 }
 
 
-// prvent from login
+// prvent from user login
 export const isAuth=async(req,res)=>{
     try {
         const{id}=req.user;
