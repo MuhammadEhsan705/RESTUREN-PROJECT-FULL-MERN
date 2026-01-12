@@ -6,7 +6,7 @@ import {toast}from 'react-hot-toast';
 
 const Menus = () => {
   const { axios,menuse ,fetchmenus}=useContext(AppContext);
-  const deletecategory =async(id)=>{
+  const deleteMenu =async(id)=>{
     try {
        const {data}=await axios.delete(`/api/menu/delete/${id}`);
        if(data.success){
@@ -46,7 +46,7 @@ const Menus = () => {
                  <p>{item.price}</p>
                
                  
-                 <p  onClick={()=>deletecategory(item._id)} className='text-red-600 cursor-pointer hover:underline' >
+                 <p  onClick={()=>deleteMenu(item._id)} className='text-red-600 cursor-pointer hover:underline' >
                   <CircleX/>
                  </p>
                 </div>
