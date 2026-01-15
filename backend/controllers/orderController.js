@@ -65,7 +65,7 @@ import Cart from "../models/cartModel.js"
   export const getAllOrders= async(req,res)=>{
     try {
       const orders=await Order.find().populate("user").populate("items.menuItem").sort({createdAt:-1});
-      res.status(200).json(orders);
+      res.status(200).json({orders, success:true});
     } catch (error) {
       console.log(error)
       return res.json({message:"Internal server error",success:false})

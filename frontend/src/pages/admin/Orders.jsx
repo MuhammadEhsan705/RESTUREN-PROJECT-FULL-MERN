@@ -8,6 +8,7 @@ const Orders = () => {
   const fetchorder = async () => {
     try {
       const { data } = await axios.get("/api/order/orders");
+      console.log("dataa", data);
       
       if (data.success) {
         setOrders(data.orders)
@@ -59,8 +60,10 @@ const Orders = () => {
           <div>Total Amount</div>
           <div>Payment method</div>
           <div>Status</div>
-          {/* item */}
-          <ul className="space-y-4">
+         
+        </div>
+         {/* item */}
+         <ul className="space-y-4">
             {orders.map((item) => (
               <li key={item._id} className='border rounded-lg p-3 md:p-2'>
                 <div className='flex flex-col md:grid md:grid-cols-5 md:items-center gap-2 md:gap-0'>
@@ -97,7 +100,6 @@ const Orders = () => {
             ))}
 
           </ul>
-        </div>
       </div>
     </div>
   );
