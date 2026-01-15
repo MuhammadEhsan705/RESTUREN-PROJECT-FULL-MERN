@@ -28,27 +28,24 @@ const Orders = () => {
 
   }, [])
 
-  const handleStatusChange=async(orderId,newStatus)=>{
+  const handleStatusChange = async (orderId, newStatus) => {
     try {
-       setLoading(true);
-       const {data}=await axios.put(`/api/order/update-status/${orderId}`,
-        {status:newStatus,}
-       );
-       if(data.success){
+      setLoading(true);
+      const { data } = await axios.put(`/api/order/update-status/${orderId}`, {
+        status: newStatus,
+      });
+
+      if (data.success) {
         toast.success(data.message);
         fetchorder();
-
-       }else{
+      } else {
         toast.error(data.message);
-       }
+      }
     } catch (error) {
-      toast.error(error.response.data.message);
-      
-    }
-    finally{
+      console.log(error);
+    } finally {
       setLoading(false);
     }
-
   };
   return (
     <div className='py-24 px-3 sm:px-6'>
@@ -91,7 +88,8 @@ const Orders = () => {
                     <div>
                       <p className='font-semibold'>{menu?.menuItem?.image}</p>
                       <p className='text-sm text-gray-600'>QTY:{menu?.quantity}</p>
-                      <p className='text-sm text-gray-600'>$:{menu?.menuItem.price}</p>
+                      <p className='text-sm text-gray-600'>$:{menu?.menuItem?.price}</p>
+                      
                     </div>
                     </div>
                   ))}
