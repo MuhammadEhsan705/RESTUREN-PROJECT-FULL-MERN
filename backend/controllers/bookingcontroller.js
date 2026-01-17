@@ -59,7 +59,7 @@ export const getuserbookings=async(req,res)=>{
 export const getAllBookings=async(req,res)=>{
     try {
         const bookings=await Booking.find().populate("user","name email")
-        res.status(200).json(bookings);
+        res.status(200).json({bookings ,success:true});
     } catch (error) {
         console.log(error)
         return res.json({message:"Internal server error",success:false})

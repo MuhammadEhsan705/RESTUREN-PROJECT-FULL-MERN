@@ -5,7 +5,7 @@ import { toast } from "react-hot-toast";
 const Booking = () => {
   const { admin, axios, loading, setLoading } = useContext(AppContext);
   const [bookings, setBooking ] = useState([]);
-  console.log("bookings", bookings);
+  
 
   const fetchbookings = async () => {
     try {
@@ -50,31 +50,38 @@ const Booking = () => {
   };
   return (
     <div className='py-24 px-3 sm:px-6'>
-      <h1 className='text-3xl font-bold text-center my-3'>All Orders</h1>
+      <h1 className='text-3xl font-bold text-center my-3'>All BOOKINGS</h1>
       <div className='border border-gray-400 max-w-5xl mx-auto p-3 rounded-lg'>
         {/* Header */}
-        <div className='hidden md:grid grid-cols-5 font-semibold text-gray-700 mb-4'>
+        <div className='hidden md:grid grid-cols-6 font-semibold text-gray-700 mb-4'>
           <div>Name</div>
-          <div>Address</div>
-          <div>Total Amount</div>
-          <div>Payment method</div>
+          <div>Phone</div>
+          <div>Persons</div>
+          <div>Date</div>
+          <div>Time</div>
           <div>Status</div>
          
         </div>
          {/* item */}
          <ul className="space-y-4">
-            {orders.map((item) => (
+            {bookings.map((item) => (
               <li key={item._id} className='border rounded-lg p-3 md:p-2'>
-                <div className='flex flex-col md:grid md:grid-cols-5 md:items-center gap-2 md:gap-0'>
-                  <p className='font-medium text-center md:text-left'>{item?.user.name}</p>
-                  <p className='text-gray-600 hidden md:block'>{item?.address}</p>
-                  <p className='font-medium text-center md:text-left'>${item?.totalAmount}</p>
-                  <p className='font-medium text-center md:text-left'>{item.paymentMethod}</p>
+                <div className='flex flex-col md:grid md:grid-cols-6 md:items-center gap-2 md:gap-0'>
+                  <p className='font-medium text-center md:text-left'>{item?.name}</p>
+                  <p className='text-gray-600 hidden md:block'>{item?.phone}</p>
+                  <p className='font-medium text-center md:text-left'>{item?.numberOfPeople}</p>
+                  <p className='font-medium text-center md:text-left'>{new Date(item?.date).toLocaleDateString("en-Us",{
+                    day:"2-digit",
+                    month:"short",
+                    year:"numeric",
+                  })}</p>
+                  <p className='font-medium text-center md:text-left'>{item?.time}</p>
+                  
                   <div className='flex justify-center md:justify-start items-center gap-2 md:gap-5 mt-2 md:mt-0'>
                     <select className='border rounded-md px-3 py-2' disabled={loading} name='status' value={item.status} onChange={(e)=>handleStatusChange(item._id, e.target.value)} >
                       <option value="Pending">Pending</option>
-                      <option value="Preparing">Preparing</option>
-                      <option value="Delivered">Delivered</option>
+                      <option value="Approved">Approved</option>
+                      <option value="Cancelled">Cancelled</option>
                     </select>
                   
                   </div>
@@ -82,20 +89,7 @@ const Booking = () => {
 
                 </div>
                 {/* render menu item */}
-                <div className='mt-3'>
-                  {item.items.map((menu,index)=>(
-                    <div key={index} className='flex items-center gap-3 bg-gray-50 border rounded-lg p-2 my-2'>
-                    <img className='w-16 h-16 rounded object-cover' src={menu?.menuItem?.image} alt='menu?.menuItem?.name'/>
-                    <div className=''>
-                      <p className='font-semibold'>{menu?.menuItem?.image}</p>
-                      <p className='text-sm text-gray-600'>QTY:{menu?.quantity}</p>
-                      <p className='text-sm text-gray-600'>$:{menu?.menuItem?.price}</p>
-                      
-                    </div>
-                    </div>
-                  ))}
-
-                </div>
+                
               </li>
             ))}
 
