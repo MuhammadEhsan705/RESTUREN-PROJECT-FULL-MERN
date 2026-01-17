@@ -1,9 +1,10 @@
 import React from 'react';
+import Hero from '../components/Hero';
 
 const Home = () => {
   return (
-    <div className='bg-red-700'>
-      home
+    <div className=''>
+      <Hero/>
     </div>
   );
 }
