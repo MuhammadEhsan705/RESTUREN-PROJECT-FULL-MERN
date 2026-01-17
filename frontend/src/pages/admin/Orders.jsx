@@ -1,5 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { AppContext } from '../../context/AppContext';
+import { toast } from "react-hot-toast";
 
 const Orders = () => {
   const { admin, axios, loading, setLoading } = useContext(AppContext);
@@ -85,7 +86,7 @@ const Orders = () => {
                   {item.items.map((menu,index)=>(
                     <div key={index} className='flex items-center gap-3 bg-gray-50 border rounded-lg p-2 my-2'>
                     <img className='w-16 h-16 rounded object-cover' src={menu?.menuItem?.image} alt='menu?.menuItem?.name'/>
-                    <div>
+                    <div className=''>
                       <p className='font-semibold'>{menu?.menuItem?.image}</p>
                       <p className='text-sm text-gray-600'>QTY:{menu?.quantity}</p>
                       <p className='text-sm text-gray-600'>$:{menu?.menuItem?.price}</p>
