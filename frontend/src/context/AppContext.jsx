@@ -21,7 +21,7 @@ const AppContextProvider = ({ children }) => {
       if(data.success){
         setCategories(data.categories);
       }else{
-        logconsole.log("failed to fetch categories");
+        console.log("failed to fetch categories");
       }
     } catch (error) {
       console.log("Error fetching categories:",error);
@@ -33,7 +33,7 @@ const AppContextProvider = ({ children }) => {
       if(data.success){
         setMenuse(data.menuItems);
       }else{
-        logconsole.log("Error fetch Menuse")
+        console.log("Error fetch Menuse")
       }
     } catch (error) {
       console.log("Error fetching Menues:",error);
