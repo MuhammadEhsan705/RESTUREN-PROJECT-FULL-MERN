@@ -2,7 +2,7 @@ import React, { useContext } from 'react';
 import { AppContext } from '../context/AppContext';
 
 const Category = () => {
-    const{navigate,categories}=useContext(AppContext);
+    const{navigate , categories}=useContext(AppContext);
   return (
     <section className='py-16 bg-gradient-to-b from-gray-50 to-white'>
         <div className='container mx-auto px-4 text-center'>
