@@ -30,7 +30,7 @@ const Menucard = ({menu}) => {
           <div>
             <p className='text-2xl font-bold text-gray-900'>${menu.price}</p>
           </div>
-          <button onClick={""} disabled={!menu.isAvailable} className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold transition-all duration-300 ${menu.isAvailable?"bg-yellow-500 hover:bg-yellow-600 text-white hover:scale-105 hover:shadow-lg active:scale-95":"bg-gray-300 text-gray-500 cursor-not-allowed"}`}>
+          <button  disabled={!menu.isAvailable} className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold transition-all duration-300 ${menu.isAvailable?"bg-yellow-500 hover:bg-yellow-600 text-white hover:scale-105 hover:shadow-lg active:scale-95":"bg-gray-300 text-gray-500 cursor-not-allowed"}`}>
             <ShoppingCart className='w-4 h-4'/>
             <span className='text-sm'>Add</span>
           </button>
