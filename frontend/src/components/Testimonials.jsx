@@ -1,6 +1,8 @@
 export default function Testimonials() {
     return (
-        <div className="flex md:flex-row flex-col gap-5">
+        <div className="flex flex-col justify-center pt-3 gap-5
+  sm:items-center sm:ml-12
+  md:flex-row">
             <div className="w-80 flex flex-col items-center border border-gray-300 p-10 rounded-lg">
                 <img className="h-20 w-20 rounded-full" src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200" alt="userImage1" />
                 <h2 className="text-lg text-gray-900 font-medium mt-2">Donald Jackman</h2>

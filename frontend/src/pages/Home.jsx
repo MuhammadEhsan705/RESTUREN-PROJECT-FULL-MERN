@@ -3,6 +3,7 @@ import Hero from '../components/Hero';
 import Category from '../components/Category';
 import Menus from '../components/Menus';
 import Newsletter from '../components/Newsletter';
+import Testimonials from '../components/Testimonials';
 
 
 const Home = () => {
@@ -12,6 +13,7 @@ const Home = () => {
       <Category/>
       <Menus/>
       <Newsletter/>
+      <Testimonials/>
     </div>
   );
 }

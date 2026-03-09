@@ -35,7 +35,7 @@ const App = () => {
       <Routes>
         
         <Route path="/" element={<Home />}/>
-        <Route path="/Menus" element={<Menus />}/>
+        <Route path="/menu" element={<Menus />}/>
         <Route path="/menu-details/:id" element={<MenuDetails />}/>
         <Route path="/about" element={<About />}/>
         <Route path="/cart" element={<Cart />}/>
@@ -51,7 +51,7 @@ const App = () => {
         <Route path="add-category" element={admin ? <AddCategory/>:<AdminLogin/>}/>
         <Route path="add-menu" element={admin ? <AddMenu/>:<AdminLogin/>}/>
         <Route path="categories" element={admin ? <Categories/>:<AdminLogin/>}/>
-        <Route path="menu" element={admin ? <Menu/>:<AdminLogin/>}/>
+        <Route path="Menus" element={admin ? <Menu/>:<AdminLogin/>}/>
         <Route path="orders" element={admin ? <Orders/>:<AdminLogin/>}/>
         <Route path="bookings" element={admin ? <Booking/>:<AdminLogin/>}/>
 
