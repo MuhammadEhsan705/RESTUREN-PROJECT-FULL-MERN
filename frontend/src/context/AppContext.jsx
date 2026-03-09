@@ -5,7 +5,7 @@ import axios from "axios";
 axios.defaults.baseURL = "http://localhost:5000";
 axios.defaults.withCredentials = true;
 
-export const AppContext = createContext();
+const AppContext = createContext();
 
 const AppContextProvider = ({ children }) => {
   const navigate = useNavigate();
@@ -50,11 +50,15 @@ const AppContextProvider = ({ children }) => {
         console.log(error);
     }
   }
-  useEffect(()=>{
-    isAuth();
-    fetchCategories();
-    fetchmenus();
-  },[])
+  useEffect(() => {
+    const loadData = async () => {
+      await isAuth();
+      await fetchCategories();
+      await fetchmenus();
+    };
+
+    loadData();
+  }, []);
 
   const value = { navigate, Loading, setLoading, user, setUser, axios ,admin,setAdmin,categories,fetchCategories, menuse ,fetchmenus};
 
