@@ -57,7 +57,7 @@ const App = () => {
 
         </Route>
       </Routes>
-      {/* {!adminPath && <Footer/>} */}
+      {!adminPath && <Footer/>}
     </div>
   );
 }
