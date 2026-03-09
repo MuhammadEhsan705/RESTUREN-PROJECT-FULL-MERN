@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from "react";
 import { AppContext } from "../context/AppContext";
 import { Search } from "lucide-react";
+import Menucard from "../components/Menucard";
 
 
 const Menu = () => {
@@ -46,11 +47,38 @@ const Menu = () => {
                 <p className="text-gray-600 text-center">
                   {searchQuery?(
                     <>
-                    Found <span className=" font-semibold text-yellow-600">{filterMenu.length}</span>
+                    Found {""}<span className=" font-semibold text-yellow-600">{filterMenu.length}</span>{
+                      filterMenu.length=== 1?"result":"results"
+                    } for {searchQuery}
                     </>
-                  ):()}
+                  ):(
+                    <>
+                    showing {""} <span className="font-semibold text-yellow-600">{filterMenu.length}</span>{
+                      filterMenu.length===1?"dish":"dishes"
+                    }
+                    </>
+                  )}
                 </p>
            </div>
+           {/* Menu Grid */}
+           {
+            filterMenu.length>0?(
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">{
+                filterMenu.map((menu)=>(
+                  <Menucard menu={menu} key={menu._id}/>
+                ))
+              }
+              </div>
+            ):(
+              <div className="text-center">
+                <p className="text-gray-600">No results found for "{searchQuery}"</p>
+                <button onClick={handleclearSearch} className="abolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors">
+                    <X className="w-5 h-5"/>
+                  </button>
+                
+              </div>
+            )
+           }
       </div>
     </div>
   );
