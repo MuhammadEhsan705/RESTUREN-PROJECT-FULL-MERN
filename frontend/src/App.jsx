@@ -24,6 +24,7 @@ import Menus from './pages/admin/Menus';
 import Orders from './pages/admin/Orders';
 import Booking from './pages/admin/Booking';
 import AddMenu from './pages/admin/AddMenu';
+import Contact from './pages/Contact';
 
 const App = () => {
   const adminPath=useLocation().pathname.includes("admin");
@@ -36,6 +37,7 @@ const App = () => {
         
         <Route path="/" element={<Home />}/>
         <Route path="/menu" element={<Menu />}/>
+        <Route path="/contact" element={<Contact />}/>
         <Route path="/menu-details/:id" element={<MenuDetails />}/>
         <Route path="/about" element={<About />}/>
         <Route path="/cart" element={<Cart />}/>
