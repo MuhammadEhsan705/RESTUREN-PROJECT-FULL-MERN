@@ -18,9 +18,10 @@ const AppContextProvider = ({ children }) => {
   const [menuse, setMenuse] = useState([]);
   const[cart ,setCart]=useState([]);
     const [totalPrice,setTotalPrice]=useState(0);
-    useEffect(()=>{
-           const total=cart.reduce((acc,item)=>acc+item.price*item.quantity,0);
-    });
+    useEffect(() => {
+      const total = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
+      setTotalPrice(total);
+    }, [cart]);
 
     // Add to cart fuction
     const addToCart=async(menuId)=>{
