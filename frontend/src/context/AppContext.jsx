@@ -23,7 +23,7 @@ const AppContextProvider = ({ children }) => {
     });
 
     // Add to cart fuction
-    const addToCart=async(menuId){
+    const addToCart=async(menuId)=>{
       try {
         const {data}=await axios.post("/api/cart/add",{menuId,quantity:1});
         if(data.success){
