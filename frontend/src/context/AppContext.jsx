@@ -1,7 +1,7 @@
 import { createContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-
+import{toast} from "react-hot-toast"
 axios.defaults.baseURL = "http://localhost:5000";
 axios.defaults.withCredentials = true;
 
@@ -16,6 +16,31 @@ const AppContextProvider = ({ children }) => {
   const [admin, setAdmin] = useState(null);
   const [categories, setCategories] = useState([]);
   const [menuse, setMenuse] = useState([]);
+  const[cart ,setCart]=useState([]);
+    const [totalPrice,setTotalPrice]=useState(0);
+    useEffect(()=>{
+           const total=cart.reduce((acc,item)=>acc+item.price*item.quantity,0);
+    });
+
+    // Add to cart fuction
+    const addToCart=async(menuId){
+      try {
+        const {data}=await axios.post("/api/cart/add",{menuId,quantity:1});
+        if(data.success){
+          toast.success(data.message);
+          setCart(data.cart);
+          setTotalPrice(data.totalPrice);
+        }else{
+          toast.error(data.message);
+        }
+
+      } catch (error) {
+        console.error("Add to cart error:",error);
+        toast.error("Something went wrong");
+      }
+    }
+
+  
 
   const fetchCategories = async () => {
     try {
@@ -77,6 +102,7 @@ const AppContextProvider = ({ children }) => {
     fetchCategories,
     menuse,
     fetchmenus,
+    addToCart,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
