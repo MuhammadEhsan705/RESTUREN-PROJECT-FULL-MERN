@@ -18,6 +18,18 @@ const AppContextProvider = ({ children }) => {
   const [menuse, setMenuse] = useState([]);
   const[cart ,setCart]=useState([]);
     const [totalPrice,setTotalPrice]=useState(0);
+
+
+    const fetchcarddata=async()=>{
+      try {
+          const {data}=await axios.get("/api/cart/get");
+          if(data.success){
+            setCart(data.cart);
+          }
+      } catch (error) {
+         console.log(error);
+      }
+    }
     useEffect(() => {
       const items = cart?.items || [];
     
@@ -29,6 +41,11 @@ const AppContextProvider = ({ children }) => {
       setTotalPrice(total);
     
     }, [cart]);
+
+    const Cartcount = cart?.items?.reduce((acc, item) => acc + item.quantity,0 || 0);
+
+
+    
     // Add to cart fuction
     const addToCart=async(menuId)=>{
       try {
@@ -91,6 +108,7 @@ const AppContextProvider = ({ children }) => {
       await isAuth();
       await fetchCategories();
       await fetchmenus();
+      await fetchcarddata();
     };
 
     loadData();
@@ -110,6 +128,7 @@ const AppContextProvider = ({ children }) => {
     menuse,
     fetchmenus,
     addToCart,
+    Cartcount,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

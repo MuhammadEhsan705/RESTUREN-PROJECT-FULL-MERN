@@ -5,7 +5,7 @@ import { Calendar, LogOut, Package, ShoppingCart, UserCircle } from "lucide-reac
 import toast from 'react-hot-toast';
  
 const Navbar = () => {
-    const { navigate, user, setUser,axios } = useContext(AppContext);
+    const { navigate, user, setUser,axios,Cartcount } = useContext(AppContext);
     const [isMenuOpen] = useState(false)
     const [isProfileOpen, setIsProfileOpen] = useState(false)
     const logout=async()=>{
@@ -42,7 +42,7 @@ const Navbar = () => {
                     <div className='flex items-center space-x-4'>
                         <button onClick={() => navigate("/cart")} className='relative p-2 hover:bg-gray-100 rounded-lg transition-colors'>
                             <ShoppingCart size={22} className='text-gray-700' />
-                            <span className='absolute -top-1 -right-1 bg-orange-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium'>3</span>
+                            <span className='absolute -top-1 -right-1 bg-orange-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium'>{Cartcount}</span>
                         </button>
                         <div className='hidden md:block '>
                             {

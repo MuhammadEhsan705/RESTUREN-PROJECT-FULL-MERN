@@ -5,7 +5,7 @@ import { ArrowLeft , CheckCircle, Circle, ShoppingCart } from 'lucide-react';
 
 const MenuDetails = () => {
   const {id}=useParams();
-  const{navigate,menuse}=useContext(AppContext);
+  const{navigate,menuse,addToCart}=useContext(AppContext);
   const{quantity,setQuantity}=useState(1);
   const menu=menuse.find((item)=>item._id===id);
   if(!menu){
@@ -88,7 +88,7 @@ const MenuDetails = () => {
                   </span>
 
                 </div>
-                <button disabled={!menu.isAvailable} onClick={""} className={` cursor-pointer w-full py-4 rounded-xl font-bold text-lg transition-all duration-300 flex item-center justify-center gap-3 ${
+                <button disabled={!menu.isAvailable} onClick={()=>addToCart(menu._id)} className={` cursor-pointer w-full py-4 rounded-xl font-bold text-lg transition-all duration-300 flex item-center justify-center gap-3 ${
                   menu.isAvailable?"bg-white text-yellow-500 hover:bg-gray-50 hover:scale-105 active:scale-95 shadow-lg":"bg-gray-300 text-gray-500 cursor-not-allowed"
                 }`}>
                   <ShoppingCart className='w-6 h-6'/>
