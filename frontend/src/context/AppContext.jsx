@@ -42,7 +42,8 @@ const AppContextProvider = ({ children }) => {
     
     }, [cart]);
 
-    const Cartcount = cart?.items?.reduce((acc, item) => acc + item.quantity,0 || 0);
+    
+    const Cartcount = cart?.items?.reduce((acc, item) => acc + item.quantity, 0) || 0;
 
 
     
@@ -128,8 +129,8 @@ const AppContextProvider = ({ children }) => {
     menuse,
     fetchmenus,
     addToCart,
-    Cartcount,
-  };
+    Cartcount,cart,totalPrice
+  }; 
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

@@ -18,9 +18,33 @@ const Cart = () => {
         <table className='min-w-full border border-gray-200 rounded-lg'>
             <thead className='bg-gray-100'>
               <tr>
-                <th>Item</th>
+                <th className='py-3 px-4 text-left text-gray-700'>Item</th>
+                <th className='py-3 px-4 text-left text-gray-700'>Qty</th>
+                <th className='py-3 px-4 text-left text-gray-700'>Price</th>
+                <th className='py-3 px-4 text-left text-gray-700'>Total</th>
               </tr>
-              </thead> </table>  </div>
+
+              </thead>   
+              <tbody>
+                {cart.items.map((item)=>{
+                  <tr key={item._id} className=' border-t hover:bg-gray-50 '>  
+                   <td className=' py-3 px-4 flex items-center space-x-3 '>
+                    <img src={item.menuItem.image} alt={item.menuItem.name} className='w-12 h-12 rounded object-cover '/>
+                    <span className='font-medium text-gray-800 '>{item.menuItem.name}</span>   
+                   </td>
+                   <td className=' py-3 px-4 flex items-center space-x-3 '>
+                     {item.menuItem.quantity}
+                   </td>
+                   <td className=' py-3 px-4 flex items-center space-x-3 '>
+                     ${item.menuItem.price}
+                   </td>
+                   <td className=' py-3 px-4 flex items-center space-x-3 '>
+                     ${item.menuItem.price*item.quantity }
+                   </td>
+                     </tr>
+                })  } 
+              </tbody> 
+               </table>  </div>
 
 
     </div>
