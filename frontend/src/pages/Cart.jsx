@@ -45,6 +45,10 @@ const Cart = () => {
                 ))  } 
               </tbody> 
                </table>  </div>
+               <div className='flex justify-between items-center mt-6'>
+                <h3 className='text-xl font-semibold'>Total:<span className=' text-green-600'>${totalPrice}</span></h3>
+                <button onClick={()=>navigate("/checkout")} className='bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition'>CheckOut</button>
+               </div>
 
 
     </div>
