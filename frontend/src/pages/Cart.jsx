@@ -26,7 +26,7 @@ const Cart = () => {
 
               </thead>   
               <tbody>
-                {cart.items.map((item)=>{
+                {cart.items.map((item)=>(
                   <tr key={item._id} className=' border-t hover:bg-gray-50 '>  
                    <td className=' py-3 px-4 flex items-center space-x-3 '>
                     <img src={item.menuItem.image} alt={item.menuItem.name} className='w-12 h-12 rounded object-cover '/>
@@ -42,7 +42,7 @@ const Cart = () => {
                      ${item.menuItem.price*item.quantity }
                    </td>
                      </tr>
-                })  } 
+                ))  } 
               </tbody> 
                </table>  </div>
 
