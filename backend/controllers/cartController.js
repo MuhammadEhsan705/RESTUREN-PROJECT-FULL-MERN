@@ -37,8 +37,8 @@ export const addToCart=async(req,res)=>{
 export const getCart=async(req,res)=>{
     try {
         const {id}=req.user;
-        const cart=await Cart.findOne({user:id}).populate("item.menuItem");
-        if(!cart)return res.status(400).json({item:[]});
+        const cart=await Cart.findOne({user:id}).populate("items.menuItem");
+        if(!cart)return res.status(400).json({items:[]});
         res.status(200).json({cart,success:true });
         
     } catch (error) {
