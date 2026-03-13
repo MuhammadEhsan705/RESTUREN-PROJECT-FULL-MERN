@@ -31,9 +31,7 @@ const AppContextProvider = ({ children }) => {
       }
     }
     useEffect(() => {
-      const items = cart?.items || [];
-    
-      const total = items.reduce(
+      const total = cart.reduce(
         (acc, item) => acc + item.price * item.quantity,
         0
       );
@@ -43,7 +41,7 @@ const AppContextProvider = ({ children }) => {
     }, [cart]);
 
     
-    const Cartcount = cart?.items?.reduce((acc, item) => acc + item.quantity, 0) || 0;
+    const Cartcount = cart.reduce((acc, item) => acc + item.quantity, 0);
 
 
     
