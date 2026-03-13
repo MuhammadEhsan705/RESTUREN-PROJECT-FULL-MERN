@@ -33,7 +33,7 @@ const Cart = () => {
                     <span className='font-medium text-gray-800 '>{item.menuItem.name}</span>   
                    </td>
                    <td className=' py-3 px-4 flex items-center space-x-3 '>
-                     {item.menuItem.quantity}
+                     {item.quantity}
                    </td>
                    <td className=' py-3 px-4 flex items-center space-x-3 '>
                      ${item.menuItem.price}
