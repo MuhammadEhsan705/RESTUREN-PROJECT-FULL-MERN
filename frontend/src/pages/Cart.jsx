@@ -29,17 +29,17 @@ const Cart = () => {
                 {cart?.items?.map((item)=>{
                   <tr key={item._id} className=' border-t hover:bg-gray-50 '>  
                    <td className=' py-3 px-4 flex items-center space-x-3 '>
-                    <img src={items.menuItem.image} alt={item.menuItem.name} className='w-12 h-12 rounded object-cover '/>
+                    <img src={item.menuItem.image} alt={item.menuItem.name} className='w-12 h-12 rounded object-cover '/>
                     <span className='font-medium text-gray-800 '>{item.menuItem.name}</span>   
                    </td>
                    <td className=' py-3 px-4 flex items-center space-x-3 '>
-                     {items.menuItem.quantity}
+                     {item.menuItem.quantity}
                    </td>
                    <td className=' py-3 px-4 flex items-center space-x-3 '>
-                     ${items.menuItem.price}
+                     ${item.menuItem.price}
                    </td>
                    <td className=' py-3 px-4 flex items-center space-x-3 '>
-                     ${items.menuItem.price*items.quantity }
+                     ${item.menuItem.price*item.quantity }
                    </td>
                      </tr>
                 })  } 
