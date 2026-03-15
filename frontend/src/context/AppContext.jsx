@@ -60,7 +60,22 @@ const AppContextProvider = ({ children }) => {
       console.error("Add to cart error:", error);
       toast.error("Something went wrong");
     }
-  };
+  };  
+  // remove cart
+
+  const removefromcart= async(menuId)=>{
+    try {
+       const {data}=await axios.delete(`/api/cart/remove/${menuId} `)
+       if(data.success){
+        toast.success(data.message);
+        await fetchcarddata();
+       }else{
+        toast.error(data.message);
+       }
+    } catch (error) {
+       console.log(error)
+    }
+  }
 
   const fetchCategories = async () => {
     try {
@@ -127,6 +142,7 @@ const AppContextProvider = ({ children }) => {
     Cartcount,
     cart,
     totalPrice,
+    removefromcart,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

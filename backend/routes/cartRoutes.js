@@ -9,7 +9,7 @@ const cartRoutes=express.Router();
  
 cartRoutes.post("/add",protect,addToCart);
 cartRoutes.get("/get",protect,getCart);
-cartRoutes.delete("/remove",protect,removefromcart);
+cartRoutes.delete("/remove/:menuId",protect,removefromcart);
 
 
 export default cartRoutes;

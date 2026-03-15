@@ -29,7 +29,7 @@ const MyOrders = () => {
       {
       orders.length===0?(
         <p className='text-center text-gray-600'>You have no order yet</p>
-      );(<div>
+      ):(<div>
         {
           orders.map((order)=>(
             <div key={order._id} className='bg-white shadow-md rounded-2xl p-5 border border-gray-100 hover:shadow-lg transition'>

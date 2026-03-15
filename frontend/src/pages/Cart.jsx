@@ -1,8 +1,9 @@
 import React, { useContext } from 'react';
 import { AppContext } from '../context/AppContext';
+import {X} from "lucide-react"
 
 const Cart = () => {
-  const { cart, totalPrice, navigate } = useContext(AppContext);
+  const { cart, totalPrice, navigate,removefromcart } = useContext(AppContext);
 
   if (!cart || !cart.items || cart.items.length === 0) {
     return (
@@ -24,6 +25,7 @@ const Cart = () => {
               <th className='py-3 px-4 text-center text-gray-700'>Qty</th>
               <th className='py-3 px-4 text-center text-gray-700'>Price</th>
               <th className='py-3 px-4 text-center text-gray-700'>Total</th>
+              <th className='py-3 px-4 text-center text-gray-700'>Action</th>
             </tr>
           </thead>
 
@@ -45,7 +47,9 @@ const Cart = () => {
 
                 <td className='py-3 px-4 text-center'>{item.quantity}</td>
                 <td className='py-3 px-4 text-center'>${item.menuItem.price}</td>
-                <td className='py-3 px-4 text-center'>${item.menuItem.price * item.quantity}</td>
+                <td className='py-3 px-4 text-center'>${item.menuItem.price * item.quantity}</td> 
+                <td className='py-3 px-4 text-center'><X onClick={()=>removefromcart(item._id)} className='w-6 h-6'/></td> 
+                
               </tr>
             ))}
           </tbody>

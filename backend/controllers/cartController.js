@@ -55,12 +55,12 @@ export const removefromcart=async(req,res)=>{
     try {
 
         const{id}=req.user;
-        const{menuItemId}=req.body;
+        const{menuId}=req.params;
         const cart=await Cart.findOne({user:id});
         if(!cart) return res.status(404).json({message:"Cart not found"});
-        cart.items=cart.items.filter((item)=>item.menuItem.toString()!==menuItemId)
+        cart.items=cart.items.filter((item)=>item.menuItem.toString()!==menuId)
           await cart.save();
-          res.status(200).json({message:"Item removed from cart",success:true,cart});
+          res.status(200).json({message:"Item removed from cart",success:true});
     } catch (error) {
         console.log(error)
         return res.json({message:"Internal server error",success:false})
