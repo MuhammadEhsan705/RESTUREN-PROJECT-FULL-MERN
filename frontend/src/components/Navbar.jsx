@@ -35,6 +35,7 @@ const Navbar = () => {
                     <div className='hidden md:flex items-center space-x-8'>
                         <Link to={'/'} className='text-gray-700 hover:text-blue-600 transition-colors font-medium'>Home</Link>
                         <Link to={'/menu'} className='text-gray-700 hover:text-blue-600 transition-colors font-medium'>Menus</Link>
+                        <Link to={'/book-table'} className='text-gray-700 hover:text-blue-600 transition-colors font-medium'>Booke Tabel</Link>
                         <Link to={'/contact'} className='text-gray-700 hover:text-blue-600 transition-colors font-medium'>Contact</Link>
 
                     </div>

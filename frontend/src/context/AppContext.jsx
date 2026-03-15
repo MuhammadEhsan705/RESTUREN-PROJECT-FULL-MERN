@@ -65,7 +65,7 @@ const AppContextProvider = ({ children }) => {
 
   const removefromcart= async(menuId)=>{
     try {
-       const {data}=await axios.delete(`/api/cart/remove/${menuId} `)
+       const {data}=await axios.delete(`/api/cart/remove/${menuId}`)
        if(data.success){
         toast.success(data.message);
         await fetchcarddata();
