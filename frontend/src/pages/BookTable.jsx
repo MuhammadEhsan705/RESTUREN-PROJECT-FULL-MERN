@@ -22,7 +22,7 @@ const BookTable = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const { data } = await axios.post("/api/booking/creat", formData);
+      const { data } = await axios.post("/api/booking/create", formData);
       if (data.success) {
         toast.success(data.message);
         navigate("/my-bookings");
