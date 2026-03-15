@@ -4,7 +4,7 @@ import Cart from "../models/cartModel.js"
   export const placeOrder=async(req,res)=>{
     try {
         const {id}=req.user;
-        const{address}=req.body;
+        const{address,paymentMethod}=req.body;
         if(!address)
           return res.status(400).json({message:"Delivery address is requires",success:false});
         const cart=await Cart.findOne({user:id}).populate("items.menuItem");
@@ -21,7 +21,8 @@ import Cart from "../models/cartModel.js"
             quantity:i.quantity
           })),
           totalAmount,
-          address
+          address,
+          paymentMethod,
 
         })
 
@@ -52,7 +53,7 @@ import Cart from "../models/cartModel.js"
     try {
       const {id}=req.user;
       const orders=await Order.find({user:id}).sort({createdAt:-1})
-      res.status(200).json(orders);
+      res.status(200).json({orders,success:true});
     } catch (error) {
       console.log(error)
         return res.json({message:"Internal server error",success:false})
