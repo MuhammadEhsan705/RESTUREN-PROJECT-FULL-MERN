@@ -20,7 +20,9 @@ const BookTable = () => {
     });
   };
   const handleSubmit = async (e) => {
+    
     e.preventDefault();
+    console.log("Form Data being sent:", formData);
     try {
       const { data } = await axios.post("/api/booking/create", formData);
       if (data.success) {
@@ -30,7 +32,8 @@ const BookTable = () => {
         toast.error(data.message);
       }
     } catch (error) {
-      console.log(error);
+
+      console.log("error")
       toast.error("Something went wrong!");
     }
   };
