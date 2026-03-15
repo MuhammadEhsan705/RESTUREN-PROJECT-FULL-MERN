@@ -8,7 +8,7 @@ const BookTable = () => {
     name: "",
     email: "",
     phone: "",
-    NumberofPeople: "",
+    numberOfPeople: "",
     date: "",
     time: "",
     note: "",
@@ -33,7 +33,7 @@ const BookTable = () => {
       }
     } catch (error) {
 
-      console.log("error")
+      console.log(error);
       toast.error("Something went wrong!");
     }
   };
@@ -74,8 +74,8 @@ const BookTable = () => {
           <input
             required
             type="number"
-            name="NumberofPeople"
-            value={formData.NumberofPeople}
+            name="numberOfPeople"
+            value={formData.numberOfPeople}
             onChange={handlechange}
             placeholder="Number of Guest"
             className="border border-gray-300 rounded-lg p-3 w-full focus:ring-2 focus:ring-green-500 focus:outline-none"
