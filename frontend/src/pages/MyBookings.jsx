@@ -27,7 +27,7 @@ const MyBookings = () => {
       {
         booking.length===0?(
           <p className='text-center text-gray-600'>You have no bookings yet</p>
-        );(
+        ):(
           <div className='space-y-6'>
             {
               booking.map((booking)=>(
@@ -39,7 +39,7 @@ const MyBookings = () => {
                     <div className='grid grid-cols-1 sm:grid-cols-2 gap-3 text-gray-700'>
                       <p><span className='font-medium'>phone:</span>{booking.phone}</p>
                       <p>
-                        <span className='font-medium'>Date:</span>{new.Date(booking.date).toLocaleDateString()}
+                        <span className='font-medium'>Date:</span>{new Date(booking.date).toLocaleDateString()}
                       </p>
                       <p><span className='font-medium'>Time:</span>{booking.time}
                       </p>
