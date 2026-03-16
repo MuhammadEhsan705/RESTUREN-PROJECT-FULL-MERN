@@ -31,11 +31,11 @@ const bookingSchema = new mongoose.Schema({
     type:String,
     default:"",
    },
-   status:{
-    type:String,
-    enum:["Pending","Preparing","Delivered"],
-        default:"Pending",
-   }
+   status: {
+     type: String,
+     enum: ["Pending", "Approved", "Cancelled"],
+     default: "Pending",
+   },
 }, { timestamps: true });
 
 const Booking = mongoose.model("Booking", bookingSchema );
