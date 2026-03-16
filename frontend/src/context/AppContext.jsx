@@ -119,7 +119,10 @@ const AppContextProvider = ({ children }) => {
       await isAuth();
       await fetchCategories();
       await fetchmenus();
-      await fetchcarddata();
+      if(user){
+        await fetchcarddata();
+      }
+      
     };
 
     loadData();
