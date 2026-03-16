@@ -68,20 +68,20 @@ export const getAllBookings=async(req,res)=>{
 }
 
 // change statuse booking 
-export const updateBookingStatus=async(req,res)=>{
+export const updateBookingStatus = async (req, res) => {
     try {
-        const {bookingId}=req.params;
-        const{status}=req.body;
-        const booking=await Booking.findOne(bookingId);
-        if(!booking) return res.status(404).json({message:"Booking not found"});
-        booking.status=status;
-        await booking.save();
-        res.status(200)
-        .json({success:true, message:"Booking status updated",booking});
+      const { bookingId } = req.params;
+  
+      const { status } = req.body;
+      const booking = await Booking.findById(bookingId);
+      if (!booking) return res.status(404).json({ message: "Booking not found" });
+      booking.status = status;
+      await booking.save();
+      res
+        .status(200)
+        .json({ success: true, message: "Booking status updated", booking });
     } catch (error) {
-        console.log(error)
-        return res.json({message:"Internal server error",success:false})
-        
+      console.log(error);
+      return res.json({ message: "Internal server error", success: false });
     }
-}
-
+  };
