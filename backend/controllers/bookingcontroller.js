@@ -72,7 +72,7 @@ export const updateBookingStatus=async(req,res)=>{
     try {
         const {bookingId}=req.params;
         const{status}=req.body;
-        const booking=await Booking.findById(bookingId);
+        const booking=await Booking.findOne(bookingId);
         if(!booking) return res.status(404).json({message:"Booking not found"});
         booking.status=status;
         await booking.save();
